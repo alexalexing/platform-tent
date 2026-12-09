@@ -1,0 +1,27 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Платформ Тент</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4b7e46"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<script>
+var APP="https://claude.ai/artifact/4EiV9V4Knra76Ykqou7esr";
+if(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone)location.replace(APP);
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#4b7e46;color:#f4f8f2;font:18px/1.45 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+img{width:128px;border-radius:22%;box-shadow:0 6px 20px rgba(0,0,0,.3)}h1{font-size:28px;margin:18px 0 6px}
+button,.open{display:block;width:100%;max-width:320px;margin:14px auto 0;font:700 18px system-ui;border:0;border-radius:12px;padding:16px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+button{background:#f4f8f2;color:#2b4a28}.open{background:transparent;color:#f4f8f2;border:2px solid rgba(244,248,242,.6)}
+ol{text-align:left;max-width:320px;margin:16px auto 0;padding-left:22px}[hidden]{display:none!important}</style></head>
+<body><main>
+<img src="icon-192.png" alt="">
+<h1>Платформ Тент</h1><p style="margin:0;opacity:.85">Облік фірми</p>
+<button id="inst" hidden>Встановити застосунок</button>
+<div id="how"><ol><li><b>Телефон:</b> у Chrome натисніть <b>⋮</b> угорі справа і виберіть <b>«Встановити застосунок»</b> (або «Додати на головний екран»).</li><li><b>Компʼютер:</b> у Chrome чи Edge натисніть значок встановлення в адресному рядку справа (монітор зі стрілкою) або <b>⋮ → «Встановити Платформ Тент»</b>.</li></ol></div>
+<p id="done" hidden>Встановлено. Відкривайте з іконки на головному екрані чи робочому столі.</p>
+<a class="open" href="https://claude.ai/artifact/4EiV9V4Knra76Ykqou7esr">Відкрити без встановлення</a>
+</main>
+<script>
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+var ev=null,b=document.getElementById("inst");
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;b.hidden=false;document.getElementById("how").hidden=true});
+b.onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;b.hidden=true})};
+addEventListener("appinstalled",function(){b.hidden=true;document.getElementById("how").hidden=true;document.getElementById("done").hidden=false});
+</script>
+</body></html>
